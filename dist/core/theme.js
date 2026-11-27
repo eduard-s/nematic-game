@@ -1,7 +1,7 @@
 export const DEFAULT_THEME = Object.freeze({
-    surface: "#DFE5DC", ink: "#303832", accent: "#785448", controlSurface: "#EFF2ED",
-    subtleSurface: "#DCE3D8", sample: "#303832", rodLow: "#B9907B", rodHigh: "#B4D2BC",
-    positiveIon: "#D3A28B", negativeIon: "#9ECAB3", neutralIon: "#B8C3B5"
+    surface: "#edf3fb", ink: "#17243a", accent: "#1557df", controlSurface: "#fbfdff",
+    subtleSurface: "#e2ebf7", sample: "#182740", rodLow: "#c2a9ec", rodHigh: "#8ae1eb",
+    positiveIon: "#f0a8b1", negativeIon: "#73d7e6", neutralIon: "#b5c5da"
 });
 export function resolveTheme(theme = {}) {
     const result = { ...DEFAULT_THEME, ...theme };

@@ -93,17 +93,17 @@ The rods and ions have no shadows or highlights.
 
 | Key | Default | Use |
 | --- | --- | --- |
-| `surface` | `#DFE5DC` | Reference color for small control details and fallback text. The component does not paint a page background. |
-| `ink` | `#303832` | Control text. |
-| `accent` | `#785448` | Sliders and focus outlines. |
-| `controlSurface` | `#EFF2ED` | Light control details. |
-| `subtleSurface` | `#DCE3D8` | Slider tracks. |
-| `sample` | `#303832` | Canvas background. |
-| `rodLow` | `#B9907B` | First orientation color. |
-| `rodHigh` | `#B4D2BC` | Second orientation color. |
-| `positiveIon` | `#D3A28B` | Positive ions and electric field marks. |
-| `negativeIon` | `#9ECAB3` | Negative ions and magnetic field marks. |
-| `neutralIon` | `#B8C3B5` | Neutral tracers. |
+| `surface` | `#edf3fb` | Reference color for small control details and fallback text. The component does not paint a page background. |
+| `ink` | `#17243a` | Control text. |
+| `accent` | `#1557df` | Sliders and focus outlines. |
+| `controlSurface` | `#fbfdff` | Light control details. |
+| `subtleSurface` | `#e2ebf7` | Slider tracks. |
+| `sample` | `#182740` | Canvas background. |
+| `rodLow` | `#c2a9ec` | First orientation color. |
+| `rodHigh` | `#8ae1eb` | Second orientation color. |
+| `positiveIon` | `#f0a8b1` | Positive ions and electric field marks. |
+| `negativeIon` | `#73d7e6` | Negative ions and magnetic field marks. |
+| `neutralIon` | `#b5c5da` | Neutral tracers. |
 
 The canvas and control legend use the same colors.
 The renderer caches its rod palette for each theme.
