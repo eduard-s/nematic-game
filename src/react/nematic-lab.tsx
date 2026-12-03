@@ -334,11 +334,15 @@ export function NematicLab(props: NematicLabProps = {}) {
             <EnvironmentRange name="magnetic" label={copy.fields.magneticStrength} value={environment.magnetic} disabled={!ready}
               onChange={value => updateEnvironment({ ...environment, magnetic: value })} />
             <div className="material-plane-control">
-            <label className="material-plane-label" htmlFor={`${instanceId}-magnetic-plane`}>Plane</label>
-            <select id={`${instanceId}-magnetic-plane`} aria-label={copy.fields.planeLabel} value={environment.magneticPlane} disabled={!ready}
-              onChange={event => updateEnvironment({ ...environment, magneticPlane: event.target.value as MagneticPlane })}>
-              {copy.fields.planes.map(plane => <option value={plane.value} key={plane.value}>{plane.label}</option>)}
-            </select>
+              <span className="material-plane-label" id={`${instanceId}-plane-label`}>{copy.fields.planeLabel}</span>
+              <div className="material-plane-buttons" role="radiogroup" aria-labelledby={`${instanceId}-plane-label`}>
+                {copy.fields.planes.map(plane => <label key={plane.value}>
+                  <input type="radio" name={`${instanceId}-magnetic-plane`} value={plane.value} disabled={!ready}
+                    checked={environment.magneticPlane === plane.value}
+                    onChange={() => updateEnvironment({ ...environment, magneticPlane: plane.value as MagneticPlane })} />
+                  <span>{plane.label}</span>
+                </label>)}
+              </div>
             </div>
             <EnvironmentRange name="magneticAngle" label={copy.fields.magneticAngle} value={environment.magneticAngle} max={180} degrees
               disabled={!ready || environment.magneticPlane !== "in-plane"} onChange={value => updateEnvironment({ ...environment, magneticAngle: value })} />

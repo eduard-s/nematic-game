@@ -15,10 +15,10 @@
   --track: color-mix(in srgb, var(--ink) 17%, var(--surface));
 }
 .nematic-game, .nematic-game * { box-sizing: border-box; }
-.nematic-game :is(button, input, select) { font-family: inherit; }
-.nematic-game :is(button, input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.nematic-game :is(button, input) { font-family: inherit; }
+.nematic-game :is(button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .nematic-game button { cursor: pointer; }
-.nematic-game :is(button, input, select):disabled { opacity: 0.42; cursor: default; }
+.nematic-game :is(button, input):disabled { opacity: 0.42; cursor: default; }
 .nematic-game .material-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr) minmax(0, 1fr); grid-template-areas: "left sample right" "left readouts right" "experiments experiments experiments"; align-items: start; gap: 16px 24px; }
 .nematic-game .material-sample { grid-area: sample; min-width: 0; position: relative; padding: 14px; border-radius: 24px; background: var(--nematic-sample, #182740); color: var(--reading-surface); --sample-ink: var(--reading-surface); }
 .nematic-game .material-sample-bar { display: flex; align-items: center; gap: 16px; min-height: 44px; }
@@ -82,9 +82,14 @@
 .nematic-game .material-parameter input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin-top: -6px; border: 0; border-radius: 50%; background: var(--accent); }
 .nematic-game .material-parameter input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--accent); }
 .nematic-game .material-field-range + .material-field-range { margin-top: 10px; }
-.nematic-game .material-plane-control { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 8px; margin-block: 2px; }
+.nematic-game .material-plane-control { display: grid; gap: 6px; margin-block: 2px 10px; }
 .nematic-game .material-plane-label { display: block; margin: 0; font-size: 13px; line-height: 18px; }
-.nematic-game .material-field-group select { width: 100%; min-width: 0; min-height: 38px; padding: 4px 6px; margin: 0; border: 0; border-radius: 12px; background: var(--reading-surface); color: var(--ink); font-size: 13px; }
+.nematic-game .material-plane-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.nematic-game .material-plane-buttons label { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 16px; background: var(--reading-surface); font-size: 13px; line-height: 1.3; cursor: pointer; }
+.nematic-game .material-plane-buttons input { flex: none; width: 13px; height: 13px; margin: 0; accent-color: var(--accent); }
+.nematic-game .material-plane-buttons label:has(:checked) { border-color: var(--accent); background: var(--accent); color: white; font-weight: 650; }
+.nematic-game .material-plane-buttons label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nematic-game .material-plane-buttons label:has(:disabled) { opacity: .5; cursor: default; }
 .nematic-game .material-field-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .nematic-game .material-field-actions button { min-height: 36px; padding: 5px 10px; border: 0; border-radius: 999px; background: var(--reading-surface); color: var(--ink); font-size: 11px; }
 .nematic-game .material-ions-group { display: block; }
@@ -152,7 +157,6 @@
   .nematic-game .material-controls-left, .nematic-game .material-controls-right, .nematic-game .material-ions-group { gap: 16px; }
   .nematic-game .material-experiments ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nematic-game .material-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nematic-game .material-field-group select { font-size: 16px; }
 }
 @container nematic (max-width: 320px) {
   .nematic-game .material-presets button { padding-inline: 2px; }
@@ -161,7 +165,7 @@
 }
 @media (pointer: coarse) {
   .nematic-game .material-parameter input[type="range"], .nematic-game .material-detail-options label,
-  .nematic-game .material-field-actions button, .nematic-game .material-field-group select, .nematic-game .material-charge-switch { min-height: 44px; }
+  .nematic-game .material-field-actions button, .nematic-game .material-charge-switch { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nematic-game .material-discovery-toast { animation: none; }
@@ -169,6 +173,7 @@
 }
 @media (prefers-reduced-motion: no-preference) { .nematic-game button { transition: background-color 140ms ease-out, color 140ms ease-out; } }
 @media (forced-colors: active) {
+  .nematic-game .material-plane-buttons label:has(:checked) { border: 2px solid Highlight; }
   .nematic-game .material-parameter input[type="range"] { appearance: auto; }
   .nematic-game .material-presets button[aria-pressed="true"], .nematic-game .material-playbar button[aria-pressed="true"] { outline: 2px solid Highlight; }
 }

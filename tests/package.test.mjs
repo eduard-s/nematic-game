@@ -37,7 +37,7 @@ test("invalid numeric options and colors fail before the simulation starts", () 
 test("two server-rendered instances have unique control IDs and complete labels", () => {
   const html = renderToStaticMarkup(createElement("main", null,
     createElement(NematicLab, { seed: 7, storageKey: false }),
-    createElement(NematicLab, { seed: 42, initialMaterial: { heat: 0.1 }, theme: { sample: "#172D42" } })
+    createElement(NematicLab, { seed: 42, initialMaterial: { heat: 0.1 }, initialEnvironment: { magneticPlane: "into" }, theme: { sample: "#172D42" } })
   ));
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(ids.length, new Set(ids).size);
@@ -47,4 +47,9 @@ test("two server-rendered instances have unique control IDs and complete labels"
   assert(html.includes("--nematic-sample:#172D42"));
   assert(html.includes(">Controls</h2>"));
   assert.equal((html.match(/<details\b/g) ?? []).length, 0);
+  assert.doesNotMatch(html, /<select\b/);
+  const planes = [...html.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)].map(([input]) => input);
+  assert.equal(planes.length, 6);
+  assert.equal(new Set(planes.map(input => input.match(/name="([^"]+)"/)[1])).size, 2);
+  assert.deepEqual(planes.filter(input => input.includes("checked=")).map(input => input.match(/value="([^"]+)"/)[1]), ["in-plane", "into"]);
 });
